@@ -22,3 +22,20 @@ app.post('/users', async (req, res) => {
     return new UserCtrl().create(req, res, options);
 });
 ```
+
+## Installation
+
+Install via npm
+
+`npm install secval --save`
+
+or directly from github
+
+`"secval": "git+https://github.com/ssypachev/secval.git"`
+
+## Dependencies and testing
+
+Library does not have any dependencies for production use. For testing `mocha` and `chai` is used. To test
+call
+
+`npm run test`
