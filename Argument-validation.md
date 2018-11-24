@@ -92,4 +92,31 @@ let some = 100;
 let [err, options] = new Validator()
 .arg("a", some).required.int.between(3, 3000).build();
 ```
+## float
+Float validator. Casts to number.
+```js
+let arg = {
+    a: 12.34
+};
+let [err, options] = new Validator().with(arg)
+.arg("a").required.float.build();
+```
+## modifiers
+### min
+`min(number)`
+### max
+`max(number)`
+### between
+`between(number, number)`
+
+## string
+Validates **any** value as string (if not `strict`)
+## modifiers
+### min
+`min(number)` - min length of string
+`max(number)` - max length of string
+`between(number. number)` - min and max length
+`trim` - to trim value before validation
+`strict` - if set, then argument must be of type string, otherwise **any** value would be cast to string
+
 
