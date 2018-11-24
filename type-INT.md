@@ -14,7 +14,7 @@ chai.expect(options).to.be.null;
 ## Modifiers
 ### unsigned
 `unsigned` - argument greater or equals to 0:
-```
+```js
 let arg = {
     a: 100500
 };
@@ -23,7 +23,7 @@ let [err, options] = new Validator().with(arg)
 ```
 ### min
 `min(number)` - minimal integer value
-```
+```js
 let arg = {
     a: 100500
 };
@@ -32,7 +32,7 @@ let [err, options] = new Validator().with(arg)
 ```
 ### max
 `max(number)` - maximal integer value
-```
+```js
 let arg = {
     a: 100500
 };
@@ -41,7 +41,7 @@ let [err, options] = new Validator().with(arg)
 ```
 ### between
 `between(number, number)` - sets min and max value. First argument must be less than second.
-```
+```js
 let some = 100;
 let [err, options] = new Validator()
 .arg("a", some).required.int.between(3, 3000).build();
