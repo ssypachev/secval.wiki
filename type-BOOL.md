@@ -19,7 +19,7 @@ let [err, options] = new Validator().with(arg)
 ```
 ## Modifiers
 ### strict
-`strict` - set strict mode. Only true, false, "true" and "false":
+`strict` - set strict mode. Only true & false:
 ```js
 let arg = {
     a: "True"
@@ -29,4 +29,17 @@ let [err, options] = new Validator().with(arg)
 		
 chai.expect(err).not.to.be.null;
 chai.expect(options).to.be.null;
+```
+### ignorecase
+`ignorecase` - ignorecase true false comparisson
+```js
+let arg = {
+	a: "True"
+};
+let [err, options] = new Validator().with(arg)
+.arg("a").required.ofType("bool").ignorecase.build();
+		
+chai.expect(err).to.be.null;
+chai.expect(options).not.to.be.null;
+chai.expect(options.a).to.be.true;
 ```
