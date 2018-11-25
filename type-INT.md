@@ -46,3 +46,15 @@ let some = 100;
 let [err, options] = new Validator()
 .arg("a", some).required.int.between(3, 3000).build();
 ```
+### strict
+`strict` - type should be of type number:
+```js
+arg = {
+    a: "100500"
+};
+[err, options] = new Validator().with(arg)
+.arg("a").required.int.strict.build();
+		
+chai.expect(err).not.to.be.null;
+chai.expect(options).to.be.null;
+```
