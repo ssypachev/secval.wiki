@@ -1,4 +1,4 @@
-# int
+# string
 String validator. Validate against string.
 ```js
 let [err, options] = new Validator()
