@@ -32,6 +32,11 @@ let [err, options] = new Validator()
 .arg("a", 123).required.string.strict.build();
 
 chai.expect(err).not.to.be.null;
+
+[err, options] = new Validator()
+.arg("a", 123).required.string.build();
+
+chai.expect(options.a).to.equal("123");
 ```
 ### exactly
 `exactly(number)` - exact length of string
