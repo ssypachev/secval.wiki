@@ -26,10 +26,12 @@ let [err, options] = new Validator()
 .arg("a", "somestring").required.ofType("string").between(7, 50).build();
 ```
 ### strict
-`strict` - type should be of type string:
+`strict` - argument should be of type string:
 ```js
 let [err, options] = new Validator()
 .arg("a", 123).required.string.strict.build();
+
+chai.expect(err).not.to.be.null;
 ```
 ### exactly
 `exactly(number)` - exact length of string
