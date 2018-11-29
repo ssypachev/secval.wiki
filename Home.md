@@ -10,6 +10,7 @@ app.post('/users', async (req, res) => {
         .arg('username').required.string.between(3, 100)
         .arg('password').required.string.min(7)
         .arg('age').optional.unsigned.int.min(13)
+        .arg('currency').required.string.trim.exactly(3).toUpperCase
         .arg('gender').optional.enumeration(['male', 'female'])
         .arg('location').optional.object
             .arg('latitude').optional.float
