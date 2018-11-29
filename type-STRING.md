@@ -51,6 +51,22 @@ chai.expect(err).not.to.be.null;
 		
 chai.expect(err).to.be.null;
 ```
+### lowercase
+`lowercase` - string should be lowercase
+```js
+let [err, options] = new Validator()
+.arg("a", "somestring").required.string.lowercase.build();
+		
+chai.expect(err).to.be.null;
+```
+### uppercase
+`uppercase` - string should be uppercase
+```js
+[err, options] = new Validator()
+.arg("a", "SOMESTRING").required.string.uppercase.build();
+		
+chai.expect(err).to.be.null;
+```
 ## Pre-process
 ### trim
 `trim` - trim string
