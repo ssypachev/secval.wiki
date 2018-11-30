@@ -1,5 +1,4 @@
 # Compounder
-> At the moment compound works within one object.
 ## `compound`
 `compound` method creates new `Compounder` object which is used to test correlations between defined arguments. Note that default values __do not__ affect the result!
 ```js
@@ -16,6 +15,23 @@ let [err, options] = new Validator()
 .compound
 .allOrNothing("a", "b", "c")
 .build();
+```
+## Usage
+Compounder starts with top-level object. To access nested values use dot notation:
+```js
+let [err, options] = new Validator()
+.with({
+    location: {
+	longitude: 12.12
+    }
+}).arg('location').object
+    .arg('latitude').optional.float
+    .arg('longitude').optional.float
+.end
+.compound.allOrNothing('location.latitude', 'location.longitude')
+.build();
+		
+chai.expect(err).not.to.be.null;
 ```
 ### allOrNothing
 `allOrNothing(...args)` or `allOrNothing(Array)` expects that all parameters were defined or all of them were not defined.
