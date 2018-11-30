@@ -1,4 +1,5 @@
 # Compounder
+> At the moment compound works within one object.
 ## `compound`
 `compound` method creates new `Compounder` object which is used to test correlations between defined arguments. Note that default values __do not__ affect the result!
 ```js
