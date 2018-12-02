@@ -16,3 +16,4 @@ let [err, options] = new Validator()
 options === { a: "one" }
 */
 ```
+`arg` defult type is `any`.
