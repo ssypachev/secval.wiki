@@ -32,6 +32,7 @@ let [err, options] = new Validator()
 ## Supported types
 At the moment secval supports
 
+- any (typename `any`)
 - string (typename `string`)
 - int (typename `int`)
 - boolean (typename `bool`)
