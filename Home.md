@@ -23,6 +23,40 @@ app.post('/users', async (req, res) => {
     return new UserCtrl().create(req, res, options);
 });
 ```
+Another one
+```js
+app.post('/api/v1/offices/:ouid/profiles', loginHelper.isLoggedInAndOfficeOwner, async (req, res) => {
+    const [err, options] = new Validator()
+        .with(req.params)
+            .arg('ouid').required.string
+        .with(req.body)
+            .arg('name').required.string
+            .arg('printerName').required.string
+            .arg('customData').required.object.end
+            .arg('price').required.float.min(0)
+            .arg('settings').as('printerSettings').required.object
+                .arg('isColor').required.bool
+                .arg('allowDuplex').required.bool
+                .arg('dpix').required.float
+                .arg('dpiy').required.float
+            .end
+            .arg('paper').required.object
+                .arg('name').required.string
+                .arg('coating').optional.default('Undefined')
+                    .enumeration(['Undefined', 'Gloss', 'Matte', 'Velvet', 'Linen', 'Silk'])
+                .arg('width').required.unsigned.int
+                .arg('height').required.unsigned.int
+                .arg('printWidth').required.unsigned.int
+                .arg('printHeight').required.unsigned.int
+                .arg('marginTop').required.unsigned.int
+                .arg('marginLeft').required.unsigned.int
+        .build();
+    if (err) {
+        return res.sendErr(400, err);
+    }
+    return new ProfileCtrl().create(req, res, options);
+});
+```
 
 ## Installation
 
