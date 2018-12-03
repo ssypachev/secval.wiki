@@ -20,8 +20,8 @@ chai.expect(options.a.length).to.equal(3);
 `max(number)`
 ### between
 `between(number)`
-### exact
-`exact(number)` - exact length of array
+### exactly
+`exactly(number)` - exact length of array
 ```js
 let arg = {
     a: [1,2,3,4,5,6,7,8]
