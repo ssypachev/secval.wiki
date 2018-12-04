@@ -1,0 +1,35 @@
+# Datetime (beta)
+
+> branch datetime
+
+Datetime parsing and validation using `moment.js`. By default, returns `moment` object.
+## Usage
+```js
+let arg = {
+    d: "2018-04-04 00:11:22"
+};
+let [err, options] = new Validator()
+.with(arg).arg('d').datetime.build();
+```
+## Modifiers
+### min
+`min(string)` - min date
+### max
+`max(string)` - max date
+### js
+`js` - returns js native `Date` object.
+```js
+new Validator().with(arg).arg('d').datetime.js.build();
+```
+### format
+`format(string)` - format for __input__ string, and all modifier strings. __Not__ for output:
+```js
+let arg = {
+    d: "2018-04-04 00:11:22"
+};
+let [err, options] = new Validator()
+.with(arg).arg('d').datetime.format('YY-MM-DD').js.build();
+		
+chai.expect(err).not.to.be.null;
+```
+`format` uses strict `isValid` validation method from `moment.js`
