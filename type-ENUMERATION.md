@@ -16,10 +16,12 @@ new Validator().arg("a", "two").required.enumeration(["one", "two", "three"]).bu
 ```
 3. Object. Validator uses all keys of object as enumeration
 ```js
-new Validator().arg("a", "one").required.enumeration({"one": true, "two": true, "three": true}).build();
+new Validator().arg("a", "one").required
+    .enumeration({"one": true, "two": true, "three": true}).build();
 ```
 ## Usage
 There are two possible ways to define enum validator. First one can use method `enumeration(...args)` (aka `enumeration(Array)` or `enumeration(Object)`). Second is `ofType` method with `operator` method. But `operator` _expects Object as argument_:
 ```js
-new Validator().arg("a", "one").required.ofType("enum").operator({"one": true, "two": true, "three": true}).build();
+new Validator().arg("a", "one").required.ofType("enum")
+    .operator({"one": true, "two": true, "three": true}).build();
 ```
