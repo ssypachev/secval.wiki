@@ -42,5 +42,6 @@ At the moment secval supports
 - regexp (typename `regular`)
 - enumeration of string (typename `enumeration`)
 - functional testing (typename `func`)
+- datetime (typename `datetime`)
 
 Each type can be added with chain method `ofType(<type name>)`, or directly with alias. Each type has different modifiers, that change it behaviour.
