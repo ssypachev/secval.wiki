@@ -25,7 +25,8 @@ app.post('/users', async (req, res) => {
 ```
 Another one
 ```js
-app.post('/api/v1/offices/:ouid/profiles', loginHelper.isLoggedInAndOfficeOwner, async (req, res) => {
+app.post('/api/v1/offices/:ouid/profiles', 
+        loginHelper.isLoggedInAndOfficeOwner, async (req, res) => {
     const [err, options] = new Validator()
         .with(req.params)
             .arg('ouid').required.string
@@ -43,7 +44,9 @@ app.post('/api/v1/offices/:ouid/profiles', loginHelper.isLoggedInAndOfficeOwner,
             .arg('paper').required.object
                 .arg('name').required.string
                 .arg('coating').optional.default('Undefined')
-                    .enumeration(['Undefined', 'Gloss', 'Matte', 'Velvet', 'Linen', 'Silk'])
+                    .enumeration([
+                        'Undefined', 'Gloss', 'Matte', 'Velvet', 'Linen', 'Silk'
+                    ])
                 .arg('width').required.unsigned.int
                 .arg('height').required.unsigned.int
                 .arg('printWidth').required.unsigned.int
