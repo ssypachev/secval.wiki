@@ -1,6 +1,4 @@
-# Datetime (beta)
-
-> branch datetime
+# Datetime
 
 Datetime parsing and validation using `moment.js`. By default, returns `moment` object.
 ## Usage
