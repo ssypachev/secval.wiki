@@ -12,6 +12,11 @@ let [err, options] = new Validator()
 ## Modifiers
 ### min
 `min(string)` - min date
+let arg = {
+    d: "2018-04-04 00:11:22"
+};
+let [err, options] = new Validator()
+.with(arg).arg('d').datetime.js.min('2018-03-04 00:11:22').build();
 ### max
 `max(string)` - max date
 ### js
