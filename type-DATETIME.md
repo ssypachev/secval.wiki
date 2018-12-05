@@ -1,6 +1,6 @@
 # Datetime
 
-Datetime parsing and validation using `moment.js`. By default, returns `moment` object.
+Datetime use `moment.js` for parsing and validation. By default, returns `moment` object.
 ## Usage
 ```js
 let arg = {
