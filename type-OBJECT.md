@@ -50,3 +50,40 @@ equals to
 .end
 .build();
 ```
+## Notes
+If object is optional and has no default value, then all sub-arguments would be omited (even if they have default value):
+```js
+let req = {
+    body: {
+    }
+};
+let [err, options] = new Validator().with(req.body)
+    .arg('name').optional.string
+    .arg('currency').optional.trim.string.default('RUB').exactly(3).toUpperCase
+    .arg('address').optional.string
+    .arg('description').optional.string
+    .arg('latitude').optional.float
+    .arg('longitude').optional.float
+    .arg('settings').optional.object
+        .arg('a').optional.int.default(100)
+    .end
+    .arg('deviceId').optional.string
+    .compound.allOrNothing('latitude', 'longitude').build();
+```
+Here options equal to `{ currency: 'RUB' }`. If you want to build sub-arguments with default values, then set 
+object default value to `{}`:
+```js
+[err, options] = new Validator().with(req.body)
+.arg('name').optional.string
+.arg('currency').optional.trim.string.default('RUB').exactly(3).toUpperCase
+.arg('address').optional.string
+.arg('description').optional.string
+.arg('latitude').optional.float
+.arg('longitude').optional.float
+.arg('settings').optional.default({}).object
+	.arg('a').optional.int.default(100)
+.end
+.arg('deviceId').optional.string
+.compound.allOrNothing('latitude', 'longitude').build();
+```
+Here options = { currency: 'RUB', settings: { a: 100 } }`
