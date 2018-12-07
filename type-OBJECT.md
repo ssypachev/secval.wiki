@@ -86,4 +86,4 @@ object default value to `{}`:
 .arg('deviceId').optional.string
 .compound.allOrNothing('latitude', 'longitude').build();
 ```
-Here options = { currency: 'RUB', settings: { a: 100 } }`
+Here options = `{ currency: 'RUB', settings: { a: 100 } }`
