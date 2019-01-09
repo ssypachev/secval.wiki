@@ -1,6 +1,7 @@
 ## SecVal - typed argument validator _primarily_ for Express JS Framework.
 
-This library in beta, though is used in production projects. Main idea is to provide way to validate input arguments and return typed arguments, errors and warnings.
+This library in beta, though is used in production projects. Main idea is to provide way to validate 
+input arguments and return typed arguments, errors and warnings.
 
 Example of usage:
 
@@ -15,9 +16,9 @@ app.post('/users', async (req, res) => {
         .arg('location').optional.object
             .arg('latitude').optional.float
             .arg('longitude').optional.float
-        .end
-        .compound.allOrNothing('location.latitude', 'location.longitude').build();
-        .end        
+        .compound.allOrNothing('location.latitude', 'location.longitude')
+		.build();
+
     if (err) {
         res.status(400).send({ error: err });
     }
@@ -26,11 +27,10 @@ app.post('/users', async (req, res) => {
 ```
 Another one
 ```js
-app.post('/api/v1/offices/:ouid/profiles', 
-        loginHelper.isLoggedInAndOfficeOwner, async (req, res) => {
+app.post('/api/v1/offices/:ouid/profiles', loginHelper.isLoggedInAndOfficeOwner, async (req, res) => {
     const [err, options] = new Validator()
         .with(req.params)
-            .arg('ouid').required.string
+            .arg('ouid').required.uuid.v4
         .with(req.body)
             .arg('name').required.string
             .arg('printerName').required.string
@@ -45,9 +45,7 @@ app.post('/api/v1/offices/:ouid/profiles',
             .arg('paper').required.object
                 .arg('name').required.string
                 .arg('coating').optional.default('Undefined')
-                    .enumeration([
-                        'Undefined', 'Gloss', 'Matte', 'Velvet', 'Linen', 'Silk'
-                    ])
+                    .enumeration(['Undefined', 'Gloss', 'Matte', 'Velvet', 'Linen', 'Silk'])
                 .arg('width').required.unsigned.int
                 .arg('height').required.unsigned.int
                 .arg('printWidth').required.unsigned.int
@@ -72,9 +70,12 @@ or directly from github
 
 `"secval": "git+https://github.com/ssypachev/secval.git"`
 
+## Documentation
+
+https://github.com/ssypachev/secval/wiki
+
 ## Dependencies and testing
 
-Library does not have any dependencies for production use. For testing `mocha` and `chai` is used. To test
-call
+Library depends on `moment.js` and `email-validator`. For testing `mocha`, `chai` and `uuid` is used. To test call
 
 `npm run test`
