@@ -15,7 +15,8 @@ app.post('/users', async (req, res) => {
         .arg('location').optional.object
             .arg('latitude').optional.float
             .arg('longitude').optional.float
-            .compound.allOrNothing('latitude', 'longitude').build();
+        .end
+        .compound.allOrNothing('location.latitude', 'location.longitude').build();
         .end        
     if (err) {
         res.status(400).send({ error: err });
