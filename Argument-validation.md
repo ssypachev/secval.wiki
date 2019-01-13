@@ -44,5 +44,6 @@ At the moment secval supports
 - functional testing (typename `func`)
 - datetime (typename `datetime`)
 - email (typename `email`)
+- password (typename `password`)
 
 Each type can be added with chain method `ofType(<type name>)`, or directly with alias. Each type has different modifiers, that change it behaviour.
