@@ -19,7 +19,7 @@ chai.expect(options.a.length).to.equal(3);
 ### max
 `max(number)`
 ### between
-`between(number)`
+`between(min, max)`
 ### exactly
 `exactly(number)` - exact length of array
 ```js
