@@ -15,4 +15,4 @@ Each `Variable` object has it's own set of flags and operators
 Compounder creates new `Compounder` object. For each new compounder use `compounder` keyword again.
 
 ## build
-`build` call recursively validates all variables, nested validators and compounders. It sets `err` array of errors and `options` object of variables with given names. If any error exists then `options` is null. Well, there is no problems to return all extracted variables, because they do exist.
+`build` call recursively validates all variables, nested validators and compounders. It sets `err` array of errors and `options` object of variables with given names. If any error exists then `options` is null. Well, there is no problems to return all extracted variables, it just not implemented.
