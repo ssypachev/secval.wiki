@@ -1,5 +1,5 @@
 # Array type validation
-Validate array type.
+Validate array type. Array, by default, tries to parse input argument as json array.
 ## modifiers
 ### min
 `min(number)` - min length of array (including 0)
@@ -33,6 +33,30 @@ chai.expect(err).to.be.null;
 chai.expect(options).not.to.be.null;
 chai.expect(options.a).to.be.an("array");
 chai.expect(options.a.length).to.equal(8);
+```
+## strict
+`strict` uses strict mode. This example would pass:
+```js
+let arg = {
+    a: "[1,2,3,4,5]"
+};
+let [err, options] = new Validator()
+.with(arg)
+.arg("a").required.array.build();
+		
+chai.expect(err).to.be.null;
+chai.expect(options).not.to.be.null;
+chai.expect(options.a).to.be.an("array");
+chai.expect(options.a.length).to.equal(5);
+```
+Whereas this would not:
+```js
+let arg = {
+    a: "[1,2,3,4]"
+};
+let [err, options] = new Validator()
+.with(arg)
+.arg("a").required.strict.array.build();
 ```
 ## Post-processing
 ### sort
