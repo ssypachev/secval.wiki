@@ -1,6 +1,6 @@
 # Decimal
 
-Decimal string representing decimal number.
+String representing decimal number.
 
 ```js
 let arg = {
