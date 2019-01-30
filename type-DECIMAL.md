@@ -32,7 +32,7 @@ let [err, options] = new Validator()
 .with(arg)
 .arg('a').required.decimal(3,3).comma.build(); //error, must use comma
 ```
-_Note_ when neihter `comma` or `dot` specified, then both comma and dot can be used.
+_Note_ when neither `comma` nor `dot` specified, then both comma and dot can be used.
 
 ## post-processor
 ### toDot
