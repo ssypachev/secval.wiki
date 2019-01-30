@@ -45,5 +45,6 @@ At the moment secval supports
 - datetime (typename `datetime`)
 - email (typename `email`)
 - password (typename `password`)
+- decimal number string (typename `decimal`)
 
 Each type can be added with chain method `ofType(<type name>)`, or directly with alias. Each type has different modifiers, that change it behaviour.
