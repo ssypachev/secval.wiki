@@ -1,5 +1,5 @@
 ## float
-Float validator. Casts to number.
+Float validator. Casts to number (if you need decimals with arbitrary length see [type STRING](https://github.com/ssypachev/secval/wiki/type-DECIMAL)).
 ```js
 let arg = {
     a: 12.34
