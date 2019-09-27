@@ -26,6 +26,11 @@ let [err, options] = new Validator()
 ```js
 new Validator().with(arg).arg('d').datetime.js.build();
 ```
+### output
+`output(formatString)` returns string formatted with `formatString` argument
+```js
+let [err, options] = new Validator().with(arg).arg('d').datetime.output('YYYY-MM-DD 11:11:11').build();
+```
 ### format
 `format(string)` - format for __input__ string, and all modifier strings. __Not__ for output. `format` uses `moment.js` string tokens (see [docs](https://momentjs.com/docs/#/parsing/string-format/))
 ```js
